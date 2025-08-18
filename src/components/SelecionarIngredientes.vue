@@ -4,32 +4,54 @@
         <p class="paragrafo-lg intrucoes">Selecione abaixo os ingredientes que você quer usar nesta receita:</p>
         <ul class="categorias">
             <li v-for="categoria in categorias" :key="categoria.nome" >
-                <CardCategoria />
+                <CardCategoria :categoria="categoria" @adicionar-ingrediente="$emit('adicionarIngrediente', $event)"  @remover-ingrediente="$emit('removerIngrediente', $event)" />
             </li>
         </ul>
+
         <p class="paragrafo dica">
-            Atenção: consideramos que você tem em casa sal, pimenta e água.
+            *Atenção: consideramos que você tem em casa sal, pimenta e água.
         </p>
-        
+
+        <BotaoPrincipal v-if="mostrarBotao" texto="Buscar receitas!" /> 
+                
     </section>
 </template>
 <script lang="ts">
-import { obterCategorias } from '@/http/index.ts';
-import type ICategoria from '@/interfaces/ICategoria';
-import CardCategoria from './CardCategoria.vue';
+    import { obterCategorias } from '@/http/index.ts';
+    import type ICategoria from '@/interfaces/ICategoria';
+    import CardCategoria from './CardCategoria.vue';
+    import BotaoPrincipal from './BotaoPrincipal.vue';
 
     export default {
         components: {
-            CardCategoria
+            CardCategoria,
+            BotaoPrincipal
         },
         data() {
             return {
-                categorias: [] as ICategoria[]
+                categorias: [] as ICategoria[],
+                mostrarBotao: false
             }
         },
         async created() {
             this.categorias = await obterCategorias()
-        }
+        },
+        mounted() {
+            window.addEventListener("scroll", this.verificarScroll);
+        },
+        beforeUnmount() {
+            window.removeEventListener("scroll", this.verificarScroll);
+        },
+        methods: {
+            verificarScroll() {
+            const banner = document.querySelector(".banner") as HTMLElement;
+            if (banner) {
+                const limite = banner.offsetTop + banner.offsetHeight;
+                this.mostrarBotao = window.scrollY > limite;
+            }
+            }
+        },
+        emits: ['adicionarIngrediente', 'removerIngrediente']
     }
 </script>
 <style scoped>

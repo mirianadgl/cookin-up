@@ -1,5 +1,5 @@
 export default interface ICategoria {
     nome: string;
-    ingrefientes: string[];
+    ingredientes: string[];
     imagem: string;
 }

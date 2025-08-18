@@ -1,36 +1,35 @@
+<template> 
+    <main class="conteudo-principal">
+        <SuaLista :ingredientes="ingredientes" />
+        <SelecionarIngredientes @adicionar-ingrediente="adicionarIngrediente" @remover-ingrediente="removerIngrediente" />
+    </main>
+</template>
 <script lang="ts">
 import SelecionarIngredientes from './SelecionarIngredientes.vue';
+import SuaLista from './SuaLista.vue';
+import Tag from './Tag.vue';
 
 export default {
     components: {
-        SelecionarIngredientes
+        SelecionarIngredientes, 
+        Tag,
+        SuaLista
     },
     data() {
         return {
-            ingredientes: ['Alho', 'Manteiga', 'Tomate', 'Orégano']
+            ingredientes: [] as string[]
         }
+    },
+    methods: {
+      adicionarIngrediente(ingrediente: string) {
+        this.ingredientes.push(ingrediente)
+      },
+      removerIngrediente(ingrediente: string) {
+        this.ingredientes = this.ingredientes.filter(iLista => ingrediente !== iLista);
+      },
     }
 }
 </script>
-<template> 
-    <main class="conteudo-principal">
-        <section>
-            <span class="subtitulo-lg sua-lista-texto">
-                Sua lista:
-            </span>
-             <ul v-if="ingredientes.length" class="ingredientes-sua-lista">
-                <li v-for="ingrediente in ingredientes" :key="ingrediente" class="ingrediente">
-                    {{ ingrediente }}
-                </li>
-             </ul>
-             <p v-else class="paragrafo lista-vazia">
-                <img src="../assets/images/icones/lista-vazia.svg" alt="Ícone de pesquisa">
-                Sua lista está vazia, selecione ingredientes para começar.
-             </p>
-        </section>
-        <SelecionarIngredientes />
-    </main>
-</template>
 <style scoped>
     .conteudo-principal {
   padding: 6.5rem 7.5rem;
@@ -58,17 +57,7 @@ export default {
   flex-wrap: wrap;
 }
 
-.ingrediente {
-  display: inline-block;
-  border-radius: 0.5rem;
-  min-width: 4.25rem;
-  padding: 0.5rem;
-  text-align: center;
-    transition: 0.2s;
-    color: var(--creme, #FFFAF3);
-  background: var(--coral, #F0633C);
-  font-weight: 700;
-}
+
 
 .lista-vazia {
   display: flex;
